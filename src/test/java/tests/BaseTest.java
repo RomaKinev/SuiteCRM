@@ -9,6 +9,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.ITestContext;
 import org.testng.annotations.*;
+import pages.CheckAccount;
+import pages.NewAccountPage;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -16,6 +18,8 @@ import java.util.HashMap;
 @Listeners({AllureTestNg.class, TestListener.class})
 public class BaseTest {
     WebDriver driver;
+    NewAccountPage newAccountPage;
+    CheckAccount checkAccount;
 
     @Parameters({"browser"})
     @BeforeMethod(alwaysRun = true, description = "Настройка драйвера")
@@ -39,6 +43,8 @@ public class BaseTest {
         iTestContext.setAttribute("driver", driver);
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        newAccountPage = new NewAccountPage(driver);
+        checkAccount = new CheckAccount(driver);
     }
 
     @AfterMethod(alwaysRun = true, description = "закрытие драйвера")
