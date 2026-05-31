@@ -1,7 +1,9 @@
 package pages;
 
+import dto.Account;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import wrappers.*;
 
 
@@ -11,40 +13,40 @@ public class NewAccountPage extends BasePage {
         super(driver);
     }
 
-    public void login() {
-        driver.get("https://demo.suiteondemand.com/index.php?module=Users&action=Login");
-        driver.findElement(By.id("user_name")).sendKeys("will");
-        driver.findElement(By.id("username_password")).sendKeys("will");
-        driver.findElement(By.cssSelector("[title='Log In']")).click();
-    }
-
-    public void openCreateAccountPage() {
+    public NewAccountPage openCreateAccountPage() {
         driver.get("https://demo.suiteondemand.com/index.php?module=Accounts&action=EditView&return_module=Accounts&return_action=DetailView");
+        return this;
     }
 
-    public void createNewAccount(String name, String phone, String fax, String website, String email, String street,
-                                 String city, String region, String zipcode, String country, String street2, String city2,
-                                 String region2, String zipcode2, String country2, String description, String type, String industry) {
-        new Input(driver, "Name").write(name);
-        new Input(driver, "Office Phone").write(phone);
-        new Input(driver, "Fax").write(fax);
-        new Input(driver, "Website").write(website);
-        new Email(driver, "Email Address").write(email);
-        new Checkbox(driver, "Opted Out").isDisplayed();
-        new Checkbox(driver, "Opted Out").click();
-        new AddresTextarea(driver, "Billing Address", "Street").write(street);
-        new Input(driver, "Billing Address", "City").writeAddress(city);
-        new Input(driver, "Billing Address", "State/Region").writeAddress(region);
-        new Input(driver, "Billing Address", "Postal Code").writeAddress(zipcode);
-        new Input(driver, "Billing Address", "Country").writeAddress(country);
-        new AddresTextarea(driver, "Shipping Address", "Street").write(street2);
-        new Input(driver, "Shipping Address", "City").writeAddress(city2);
-        new Input(driver, "Shipping Address", "State/Region").writeAddress(region2);
-        new Input(driver, "Shipping Address", "Postal Code").writeAddress(zipcode2);
-        new Input(driver, "Shipping Address", "Country").writeAddress(country2);
-        new TextArea(driver, "Description").write(description);
-        new Select(driver, "Type").select(type);
-        new Select(driver, "Industry").select(industry);
+    public NewAccountPage isPageOpen() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated
+                (By.xpath("//div[@id='EditView_tabs']/following-sibling::div[@class='buttons']/input[@title='Save']")));
+        return this;
+    }
+
+    public NewAccountPage createNewAccount(Account account) {
+        new Input(driver, "Name").write(account.getName());
+        new Input(driver, "Office Phone").write(account.getPhone());
+        new Input(driver, "Fax").write(account.getFax());
+        new Input(driver, "Website").write(account.getWebsite());
+        new EmailAddressWidget(driver, "Accounts", "0", "11")
+                .getRow(0)
+                .setEmail(account.getEmail())
+                .setOptedOut(true);
+        new AddresTextarea(driver, "Billing Address", "Street").write(account.getStreet());
+        new Input(driver, "Billing Address", "City").writeAddress(account.getCity());
+        new Input(driver, "Billing Address", "State/Region").writeAddress(account.getRegion());
+        new Input(driver, "Billing Address", "Postal Code").writeAddress(account.getZipcode());
+        new Input(driver, "Billing Address", "Country").writeAddress(account.getCountry());
+        new AddresTextarea(driver, "Shipping Address", "Street").write(account.getStreet2());
+        new Input(driver, "Shipping Address", "City").writeAddress(account.getCity2());
+        new Input(driver, "Shipping Address", "State/Region").writeAddress(account.getRegion2());
+        new Input(driver, "Shipping Address", "Postal Code").writeAddress(account.getZipcode2());
+        new Input(driver, "Shipping Address", "Country").writeAddress(account.getCountry2());
+        new TextArea(driver, "Description").write(account.getDescription());
+        new Select(driver, "Type").select(account.getType());
+        new Select(driver, "Industry").select(account.getIndustry());
+        return this;
     }
 
     public void saveNewAccount() {

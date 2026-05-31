@@ -9,7 +9,6 @@ public class BasePage {
 
     WebDriver driver;
     WebDriverWait wait;
-    NewAccountPage newAccountPage;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;

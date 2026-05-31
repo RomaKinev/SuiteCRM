@@ -3,13 +3,13 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class CheckAccount extends BasePage {
+public class InfoPage extends BasePage {
 
-    public CheckAccount(WebDriver driver) {
+    public InfoPage(WebDriver driver) {
         super(driver);
     }
 
-    public String getAccountTitle() {
+    public String getTitle() {
         return driver.findElement(By.cssSelector("h2.module-title-text")).getText().trim();
     }
 }

@@ -5,9 +5,9 @@ import org.openqa.selenium.WebDriver;
 
 public class Select {
 
+    private final String SELECT_PATTERN = "//div[contains(text(), '%s')]/following-sibling::div//";
     WebDriver driver;
     String label;
-    private final String SELECT_PATTERN = "//div[contains(text(), '%s')]/following-sibling::div//";
 
     public Select(WebDriver driver, String label) {
         this.driver = driver;

@@ -1,13 +1,15 @@
 package wrappers;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
 
 public class Checkbox {
 
-    WebDriver driver;
-    String label;
+    private final WebDriver driver;
+    private final String label;
 
     public Checkbox(WebDriver driver, String label) {
         this.driver = driver;
@@ -15,14 +17,33 @@ public class Checkbox {
     }
 
     public void click() {
-        driver.findElement(By.xpath(String.format("//label[contains(text(), '%s')]//ancestor::div[contains(@id, 'emailAddressRow0')]//input[@title = 'Opt Out']", label))).click();
+        click(0);
     }
 
-    public boolean isDisplayed() {
-        try {
-            return driver.findElement(By.xpath(String.format("//label[contains(text(), '%s')]//ancestor::div[contains(@id, 'emailAddressRow0')]//input[@title = 'Opt Out']", label))).isDisplayed();
-        } catch (NoSuchElementException e) {
-            return false;
+    public void click(int index) {
+        WebElement checkbox = getAll().get(index);
+        if (!checkbox.isSelected()) {
+            checkbox.click();
         }
+    }
+
+    public void set(int index, boolean desired) {
+        WebElement checkbox = getAll().get(index);
+        if (checkbox.isSelected() != desired) {
+            checkbox.click();
+        }
+    }
+
+    public boolean isSelected(int index) {
+        return getAll().get(index).isSelected();
+    }
+
+    public int count() {
+        return getAll().size();
+    }
+
+    private List<WebElement> getAll() {
+        return driver.findElements(By.xpath(
+                String.format("//label[contains(text(), '%s')]//following::input[@type='checkbox']", label)));
     }
 }
