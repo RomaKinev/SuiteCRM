@@ -5,6 +5,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static dto.AccountFactory.getAccount;
+import static org.testng.Assert.assertEquals;
 
 
 public class AddAccountTest extends BaseTest {
@@ -18,6 +19,6 @@ public class AddAccountTest extends BaseTest {
     public void checkAddAccount() {
         loginStep.auth("will", "will");
         accountStep.createAccount(account);
-        Assert.assertEquals(infoPage.getTitle().toLowerCase(), account.getName().toLowerCase());
+        assertEquals(infoPage.getTitle().toLowerCase(), account.getName().toLowerCase());
     }
 }

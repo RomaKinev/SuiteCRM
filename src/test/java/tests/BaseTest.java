@@ -51,7 +51,6 @@ public class BaseTest {
         accountStep = new AccountStep(driver);
         loginStep = new LoginStep(driver);
         contactsStep = new ContactsStep(driver);
-
     }
 
     @AfterMethod(alwaysRun = true, description = "закрытие драйвера")
