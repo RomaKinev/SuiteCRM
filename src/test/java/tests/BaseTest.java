@@ -9,8 +9,10 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.ITestContext;
 import org.testng.annotations.*;
-import pages.CheckAccount;
-import pages.NewAccountPage;
+import pages.InfoPage;
+import steps.AccountStep;
+import steps.ContactsStep;
+import steps.LoginStep;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -18,12 +20,14 @@ import java.util.HashMap;
 @Listeners({AllureTestNg.class, TestListener.class})
 public class BaseTest {
     WebDriver driver;
-    NewAccountPage newAccountPage;
-    CheckAccount checkAccount;
+    InfoPage infoPage;
+    AccountStep accountStep;
+    LoginStep loginStep;
+    ContactsStep contactsStep;
 
     @Parameters({"browser"})
     @BeforeMethod(alwaysRun = true, description = "Настройка драйвера")
-    public void setUp(@Optional("chrome") String browser, ITestContext iTestContext ) {
+    public void setUp(@Optional("chrome") String browser, ITestContext iTestContext) {
         if (browser.equalsIgnoreCase("chrome")) {
             ChromeOptions options = new ChromeOptions();
             HashMap<String, Object> chromePrefs = new HashMap<>();
@@ -43,8 +47,10 @@ public class BaseTest {
         iTestContext.setAttribute("driver", driver);
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        newAccountPage = new NewAccountPage(driver);
-        checkAccount = new CheckAccount(driver);
+        infoPage = new InfoPage(driver);
+        accountStep = new AccountStep(driver);
+        loginStep = new LoginStep(driver);
+        contactsStep = new ContactsStep(driver);
     }
 
     @AfterMethod(alwaysRun = true, description = "закрытие драйвера")
