@@ -1,7 +1,6 @@
 package tests;
 
 import dto.Account;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static dto.AccountFactory.getAccount;
@@ -9,6 +8,12 @@ import static org.testng.Assert.assertEquals;
 
 
 public class AddAccountTest extends BaseTest {
+
+    Account account1 = Account.builder()
+            .city("qwe")
+            .type("dfssdf")
+            .country("sdf")
+            .build();
 
     Account account = getAccount(
             "Integrator",

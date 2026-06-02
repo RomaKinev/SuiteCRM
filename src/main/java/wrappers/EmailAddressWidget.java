@@ -1,5 +1,6 @@
 package wrappers;
 
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -10,6 +11,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Log4j2
 public class EmailAddressWidget {
 
     private static final By ROWS = By.cssSelector(".email-address-lines-container .email-address-line-container");
@@ -28,22 +30,26 @@ public class EmailAddressWidget {
     }
 
     public EmailAddressRow getRow(int index) {
+        log.info("Retrieving email address row at index {}", index);
         WebElement rowEl = driver.findElement(By.id(module + moduleId + "emailAddressRow" + index));
         return new EmailAddressRow(driver, rowEl);
     }
 
     public List<EmailAddressRow> getAllRows() {
+        log.info("Retrieving all email address rows");
         return driver.findElements(ROWS).stream()
                 .map(el -> new EmailAddressRow(driver, el))
                 .collect(Collectors.toList());
     }
 
     public int getRowCount() {
+        log.info("Retrieving email address row count");
         return driver.findElements(ROWS).size();
     }
 
     public EmailAddressWidget clickAddEmail() {
         int rowsBefore = getRowCount();
+        log.info("Clicking add email button, expecting row count to increase from {}", rowsBefore);
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.id(module + widgetId + "_email_widget_add"))).click();
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(ROWS, rowsBefore));
