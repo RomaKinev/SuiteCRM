@@ -1,26 +1,26 @@
 package wrappers;
 
+import lombok.AllArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
+@Log4j2
+@AllArgsConstructor
 public class Checkbox {
 
     private final WebDriver driver;
     private final String label;
-
-    public Checkbox(WebDriver driver, String label) {
-        this.driver = driver;
-        this.label = label;
-    }
 
     public void click() {
         click(0);
     }
 
     public void click(int index) {
+        log.info("Clicking checkbox with label '{}' at index {}", label, index);
         WebElement checkbox = getAll().get(index);
         if (!checkbox.isSelected()) {
             checkbox.click();
