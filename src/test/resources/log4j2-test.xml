@@ -23,9 +23,9 @@
     </Appenders>
 
     <Loggers>
-        <Root level="INFO">
-            <AppenderRef ref="consoleAppender" level="INFO"/>
-            <AppenderRef ref="fileAppender" level="INFO"/>
+        <Root level="TRACE">
+            <AppenderRef ref="consoleAppender" level="TRACE"/>
+            <AppenderRef ref="fileAppender" level="TRACE"/>
         </Root>
     </Loggers>
 
